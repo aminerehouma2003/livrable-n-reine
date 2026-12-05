@@ -1,0 +1,177 @@
+/* =====================================================================
+ * style.css — Mise en page du résolveur des n reines
+ * ===================================================================== */
+
+/* Variables CSS : les couleurs sont définies une seule fois ici. */
+:root {
+  --fond: #f4f1ea;
+  --carte: #ffffff;
+  --texte: #222222;
+  --accent: #2f5d8a;
+  --case-claire: #f0d9b5;
+  --case-foncee: #b58863;
+  --succes: #1e7b34;
+  --echec: #b3261e;
+}
+
+* {
+  box-sizing: border-box; /* la largeur inclut padding et bordure */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--accent);
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+header p {
+  margin: 0;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.carte {
+  background: var(--carte);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Formulaire ---------- */
+form {
+  display: flex;
+  flex-wrap: wrap;      /* passe à la ligne sur petit écran */
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="number"] {
+  width: 80px;
+  padding: 6px 8px;
+  font-size: 1rem;
+}
+
+button {
+  padding: 8px 14px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.aide {
+  font-size: 0.9rem;
+  color: #666666;
+  margin: 10px 0 0;
+}
+
+/* ---------- Message de résultat ---------- */
+.message {
+  font-weight: bold;
+}
+
+.message.succes {
+  color: var(--succes);
+}
+
+.message.echec {
+  color: var(--echec);
+}
+
+/* ---------- Échiquier ----------
+ * Grille CSS de n colonnes. La valeur de n est transmise par JavaScript
+ * via la variable --n (element.style.setProperty("--n", n)).
+ */
+.echiquier {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  width: min(100%, 480px);
+  margin: 16px auto;
+  border: 3px solid #5a3e28;
+}
+
+.case {
+  aspect-ratio: 1;          /* cases carrées */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* taille de la reine proportionnelle à la case */
+  font-size: calc(min(100vw - 72px, 480px) / var(--n) * 0.7);
+  line-height: 1;
+  background: var(--case-claire);
+}
+
+.case.foncee {
+  background: var(--case-foncee);
+}
+
+.case.reine {
+  color: #111111;
+}
+
+/* ---------- Tableau des statistiques ---------- */
+.stats {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stats th,
+.stats td {
+  border: 1px solid #dddddd;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.stats td:last-child,
+.stats th:last-child {
+  text-align: right;
+}
+
+.stats tr.total td {
+  font-weight: bold;
+}
+
+/* ---------- Exemple de conversion ---------- */
+.etapes li {
+  margin-bottom: 10px;
+}
+
+code {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: #f2f2f2;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere; /* coupe les longues formules sans débordement */
+}

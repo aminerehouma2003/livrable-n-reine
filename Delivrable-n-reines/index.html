@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Résolveur des n reines (SAT)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Ordre important : chaque fichier utilise les fonctions des précédents. -->
+  <script src="js/logique.js" defer></script>
+  <script src="js/sat.js" defer></script>
+  <script src="js/nreines.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Résolveur du problème des n reines</h1>
+    <p>Logique propositionnelle &rarr; forme normale conjonctive (CNF) &rarr; solveur SAT (DPLL)</p>
+  </header>
+
+  <main>
+    <!-- 1. Saisie de n -->
+    <section class="carte">
+      <form id="formulaire">
+        <label for="champ-n">Taille de l'échiquier n :</label>
+        <input type="number" id="champ-n" name="n" min="1" max="30" value="8" required>
+        <button type="submit">Résoudre</button>
+        <button type="button" id="bouton-compter">Compter toutes les solutions</button>
+      </form>
+      <p class="aide">n entre 1 et 30. Le comptage de toutes les solutions est limité à n &le; 8.</p>
+    </section>
+
+    <!-- 2. Résultat : message, échiquier, statistiques -->
+    <section class="carte" id="zone-resultat" hidden>
+      <h2>Résultat</h2>
+      <p id="message" class="message"></p>
+      <div id="echiquier" class="echiquier" aria-label="Échiquier"></div>
+
+      <h3>Taille de la CNF envoyée au solveur</h3>
+      <table class="stats">
+        <thead>
+          <tr><th>Contrainte</th><th>Nombre de clauses</th></tr>
+        </thead>
+        <tbody id="tableau-stats"></tbody>
+      </table>
+    </section>
+
+    <!-- 3. Exemple de conversion en CNF, étape par étape -->
+    <section class="carte" id="zone-exemple" hidden>
+      <h2>Exemple de conversion en CNF</h2>
+      <p>Contrainte de ligne pour la case (1,1) : « s'il y a une reine en (1,1), il n'y en a sur aucune autre case de la ligne 1 ».</p>
+      <ol class="etapes">
+        <li><strong>Formule de départ :</strong> <code id="ex-depart"></code></li>
+        <li><strong>Élimination de l'implication</strong> (p &rarr; q &equiv; ¬p ∨ q) : <code id="ex-etape1"></code></li>
+        <li><strong>Loi de De Morgan</strong> (¬(p ∨ q) &equiv; ¬p ∧ ¬q) : <code id="ex-etape2"></code></li>
+        <li><strong>Distributivité</strong> (p ∨ (q ∧ r) &equiv; (p ∨ q) ∧ (p ∨ r)) : <code id="ex-etape3"></code></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
