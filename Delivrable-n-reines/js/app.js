@@ -1,20 +1,9 @@
-/* =====================================================================
- * app.js — Interface : lit n, lance la résolution, affiche le résultat
- * ---------------------------------------------------------------------
- * Enchaînement complet pour un n donné :
- *   construireModele(n)   (nreines.js)  formules logiques + conversion CNF
- *   resoudreSAT(...)      (sat.js)      recherche d'une affectation
- *   decoderSolution(...)  (nreines.js)  variables vraies → positions des reines
- *   verifierSolution(...) (nreines.js)  contrôle indépendant
- *   afficher...           (ici)         échiquier et statistiques
- * ===================================================================== */
-
 "use strict";
 
-var N_MAX = 30;          // au-delà, le calcul devient long dans le navigateur
-var N_MAX_COMPTAGE = 8;  // le comptage relance le solveur une fois par solution
+var N_MAX = 30;          
+var N_MAX_COMPTAGE = 8;  
 
-// Récupération des éléments de la page (une seule fois).
+
 var formulaire = document.getElementById("formulaire");
 var champN = document.getElementById("champ-n");
 var boutonCompter = document.getElementById("bouton-compter");
@@ -24,7 +13,7 @@ var echiquier = document.getElementById("echiquier");
 var tableauStats = document.getElementById("tableau-stats");
 var zoneExemple = document.getElementById("zone-exemple");
 
-/* Lit et contrôle la valeur saisie. Renvoie n, ou null si elle est invalide. */
+
 function lireN() {
   var n = Number(champN.value);
   if (!Number.isInteger(n) || n < 1 || n > N_MAX) {
@@ -34,7 +23,7 @@ function lireN() {
   return n;
 }
 
-/* Affiche un message d'erreur et efface l'ancien résultat (échiquier, tableau, exemple). */
+
 function afficherErreur(texte) {
   zoneResultat.hidden = false;
   zoneExemple.hidden = true;
@@ -48,12 +37,12 @@ function afficherMessage(texte, succes) {
   message.className = "message " + (succes ? "succes" : "echec");
 }
 
-/* Dessine l'échiquier n × n et place une reine (♛) sur chaque case occupée. */
+
 function afficherEchiquier(n, reines) {
   echiquier.innerHTML = "";
-  echiquier.style.setProperty("--n", n); // utilisé par le CSS (grid-template-columns)
+  echiquier.style.setProperty("--n", n); 
 
-  // Tableau à 2 dimensions : occupee[i][j] vaut true s'il y a une reine en (i, j).
+  
   var occupee = [];
   for (var i = 0; i < n; i++) occupee.push(new Array(n).fill(false));
   reines.forEach(function (r) { occupee[r.i][r.j] = true; });
@@ -62,7 +51,7 @@ function afficherEchiquier(n, reines) {
     for (var j = 0; j < n; j++) {
       var caseDiv = document.createElement("div");
       caseDiv.className = "case";
-      if ((i2 + j) % 2 === 1) caseDiv.classList.add("foncee"); // alternance des couleurs
+      if ((i2 + j) % 2 === 1) caseDiv.classList.add("foncee"); 
       if (occupee[i2][j]) {
         caseDiv.classList.add("reine");
         caseDiv.textContent = "♛";
@@ -73,7 +62,6 @@ function afficherEchiquier(n, reines) {
   }
 }
 
-/* Remplit le tableau : nombre de clauses par contrainte + totaux. */
 function afficherStatistiques(modele, dureeMs) {
   tableauStats.innerHTML = "";
   modele.contraintes.forEach(function (c) {
@@ -96,10 +84,9 @@ function ajouterLigneStats(libelle, valeur, total) {
   tableauStats.appendChild(tr);
 }
 
-/* Affiche les étapes de conversion en CNF d'une contrainte d'exemple. */
 function afficherExemple(n) {
   var ex = exempleConversion(n);
-  if (ex === null) {        // n = 1 : une seule case par ligne, aucune contrainte de ligne
+  if (ex === null) {        
     zoneExemple.hidden = true;
     return;
   }
@@ -110,7 +97,6 @@ function afficherExemple(n) {
   zoneExemple.hidden = false;
 }
 
-/* Résolution : clic sur « Résoudre » (ou touche Entrée dans le champ). */
 function resoudre(n) {
   var debut = performance.now();
   var modele = construireModele(n);
@@ -120,7 +106,7 @@ function resoudre(n) {
   zoneResultat.hidden = false;
 
   if (!resultat.satisfiable) {
-    // Le solveur a prouvé que la CNF est insatisfiable (cas n = 2 et n = 3).
+    
     afficherMessage("Aucune solution n'existe pour n = " + n +
       " : le solveur SAT a prouvé que la CNF est insatisfiable.", false);
     afficherEchiquier(n, []);
@@ -138,9 +124,7 @@ function resoudre(n) {
   afficherExemple(n);
 }
 
-/* Lance une tâche longue après avoir désactivé les boutons et affiché
- * « Calcul en cours… ». setTimeout laisse le navigateur redessiner la page
- * AVANT que le calcul ne bloque l'affichage. */
+
 function lancerCalcul(tache) {
   var boutons = document.querySelectorAll("button");
   boutons.forEach(function (b) { b.disabled = true; });
@@ -153,7 +137,7 @@ function lancerCalcul(tache) {
 }
 
 formulaire.addEventListener("submit", function (evenement) {
-  evenement.preventDefault(); // empêche le rechargement de la page
+  evenement.preventDefault(); 
   var n = lireN();
   if (n === null) return;
   lancerCalcul(function () { resoudre(n); });
@@ -168,7 +152,7 @@ boutonCompter.addEventListener("click", function () {
     return;
   }
   lancerCalcul(function () {
-    resoudre(n); // affiche aussi une solution et les statistiques
+    resoudre(n); 
     var debut = performance.now();
     var nombre = compterSolutions(n);
     var duree = Math.round(performance.now() - debut);
