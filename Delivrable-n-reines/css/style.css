@@ -1,8 +1,4 @@
-/* =====================================================================
- * style.css — Mise en page du résolveur des n reines
- * ===================================================================== */
 
-/* Variables CSS : les couleurs sont définies une seule fois ici. */
 :root {
   --fond: #f4f1ea;
   --carte: #ffffff;
@@ -15,7 +11,7 @@
 }
 
 * {
-  box-sizing: border-box; /* la largeur inclut padding et bordure */
+  box-sizing: border-box; 
 }
 
 body {
@@ -108,10 +104,7 @@ button:disabled {
   color: var(--echec);
 }
 
-/* ---------- Échiquier ----------
- * Grille CSS de n colonnes. La valeur de n est transmise par JavaScript
- * via la variable --n (element.style.setProperty("--n", n)).
- */
+
 .echiquier {
   display: grid;
   grid-template-columns: repeat(var(--n), 1fr);
@@ -121,11 +114,10 @@ button:disabled {
 }
 
 .case {
-  aspect-ratio: 1;          /* cases carrées */
+  aspect-ratio: 1;          
   display: flex;
   align-items: center;
   justify-content: center;
-  /* taille de la reine proportionnelle à la case */
   font-size: calc(min(100vw - 72px, 480px) / var(--n) * 0.7);
   line-height: 1;
   background: var(--case-claire);
@@ -139,7 +131,6 @@ button:disabled {
   color: #111111;
 }
 
-/* ---------- Tableau des statistiques ---------- */
 .stats {
   width: 100%;
   border-collapse: collapse;
@@ -161,7 +152,7 @@ button:disabled {
   font-weight: bold;
 }
 
-/* ---------- Exemple de conversion ---------- */
+
 .etapes li {
   margin-bottom: 10px;
 }
@@ -173,5 +164,4 @@ code {
   background: #f2f2f2;
   border-radius: 4px;
   font-size: 0.95rem;
-  overflow-wrap: anywhere; /* coupe les longues formules sans débordement */
-}
+  overflow-wrap: anywhere; 
