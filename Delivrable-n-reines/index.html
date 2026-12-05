@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Résolveur des n reines (SAT)</title>
   <link rel="stylesheet" href="css/style.css">
-  <!-- Ordre important : chaque fichier utilise les fonctions des précédents. -->
   <script src="js/logique.js" defer></script>
   <script src="js/sat.js" defer></script>
   <script src="js/nreines.js" defer></script>
@@ -18,7 +17,7 @@
   </header>
 
   <main>
-    <!-- 1. Saisie de n -->
+    
     <section class="carte">
       <form id="formulaire">
         <label for="champ-n">Taille de l'échiquier n :</label>
@@ -29,7 +28,7 @@
       <p class="aide">n entre 1 et 30. Le comptage de toutes les solutions est limité à n &le; 8.</p>
     </section>
 
-    <!-- 2. Résultat : message, échiquier, statistiques -->
+    
     <section class="carte" id="zone-resultat" hidden>
       <h2>Résultat</h2>
       <p id="message" class="message"></p>
@@ -44,7 +43,7 @@
       </table>
     </section>
 
-    <!-- 3. Exemple de conversion en CNF, étape par étape -->
+    
     <section class="carte" id="zone-exemple" hidden>
       <h2>Exemple de conversion en CNF</h2>
       <p>Contrainte de ligne pour la case (1,1) : « s'il y a une reine en (1,1), il n'y en a sur aucune autre case de la ligne 1 ».</p>
