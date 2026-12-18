@@ -1,0 +1,72 @@
+body {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  color: #1f2937;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin-top: 24px;
+}
+
+input {
+  width: 70px;
+}
+
+input,
+button {
+  padding: 6px 10px;
+  font-size: 1rem;
+}
+
+#message {
+  font-weight: bold;
+}
+
+#echiquier {
+  display: grid;
+  width: 440px;
+  max-width: 100%;
+  border: 2px solid #5a3e28;
+}
+
+#echiquier div {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.claire {
+  background: #f0d9b5;
+}
+
+.foncee {
+  background: #b58863;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #d1d5db;
+  padding: 4px 12px;
+  text-align: left;
+}
+
+code {
+  display: block;
+  padding: 8px;
+  background: #f3f4f6;
+  overflow-wrap: anywhere;
+}

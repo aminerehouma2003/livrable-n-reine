@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problème des n reines</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/logique.js" defer></script>
+  <script src="js/sat.js" defer></script>
+  <script src="js/nreines.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <h1>Problème des n reines</h1>
+  <p>Logique propositionnelle → CNF → solveur SAT</p>
+
+  <form id="formulaire">
+    <label>n = <input type="number" id="n" min="1" max="30" value="8" required></label>
+    <button type="submit">Résoudre</button>
+    <button type="button" id="compter">Compter les solutions (n ≤ 8)</button>
+  </form>
+  <p id="message"></p>
+
+  <div id="resultat" hidden>
+    <div id="echiquier"></div>
+
+    <h2>Nombre de clauses</h2>
+    <table id="clauses"></table>
+
+    <div id="conversion">
+      <h2>Exemple de conversion en CNF : ligne 1, case (1,1)</h2>
+      <p>Formule de départ</p>
+      <code id="etape0"></code>
+      <p>1. Élimination de l'implication : p → q ≡ ¬p ∨ q</p>
+      <code id="etape1"></code>
+      <p>2. De Morgan : ¬(p ∨ q) ≡ ¬p ∧ ¬q</p>
+      <code id="etape2"></code>
+      <p>3. Distributivité : p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)</p>
+      <code id="etape3"></code>
+    </div>
+  </div>
+</body>
+</html>
