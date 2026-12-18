@@ -1,9 +1,11 @@
+// une formule = un arbre, chaque connecteur contient ses sous-formules
 const variable = (numero, nom) => ({ type: "var", numero, nom });
 const non = contenu => ({ type: "non", contenu });
 const et = membres => ({ type: "et", membres });
 const ou = membres => ({ type: "ou", membres });
 const implique = (gauche, droite) => ({ type: "implique", gauche, droite });
 
+// p → q devient ¬p ∨ q
 function eliminerImplications(f) {
   if (f.type === "var") return f;
   if (f.type === "non") return non(eliminerImplications(f.contenu));
@@ -12,6 +14,7 @@ function eliminerImplications(f) {
   return ou([non(eliminerImplications(f.gauche)), eliminerImplications(f.droite)]);
 }
 
+// De Morgan + double négation, il reste des ¬ seulement devant les variables
 function pousserNegations(f) {
   if (f.type === "var") return f;
   if (f.type === "et") return et(f.membres.map(pousserNegations));
@@ -24,11 +27,13 @@ function pousserNegations(f) {
   return g.type === "et" ? ou(membresNies) : et(membresNies);
 }
 
+// renvoie la liste des clauses, ex : [[-1, -2], [-1, -3]]
 function distribuer(f) {
   if (f.type === "var") return [[f.numero]];
   if (f.type === "non") return [[-f.contenu.numero]];
   if (f.type === "et") return f.membres.flatMap(distribuer);
 
+  // cas du ∨ : on combine chaque clause avec toutes les autres
   let clauses = [[]];
   for (const membre of f.membres) {
     const clausesMembre = distribuer(membre);

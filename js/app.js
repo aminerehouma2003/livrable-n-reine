@@ -32,6 +32,7 @@ function afficherClauses(n, contraintes) {
     .join("") + "<tr><th>Total (" + n * n + " variables)</th><th>" + total + "</th></tr>";
 }
 
+// montre les étapes de la CNF sur la case (1,1)
 function afficherConversion(n) {
   element("conversion").hidden = n === 1;
   if (n === 1) return;

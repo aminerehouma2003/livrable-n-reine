@@ -3,10 +3,12 @@ function nomVariable(n, numero) {
   return "x(" + i + "," + j + ")";
 }
 
+// numéro de variable -> case (i, j)
 function position(n, numero) {
   return { i: Math.ceil(numero / n), j: (numero - 1) % n + 1 };
 }
 
+// met ensemble les cases qui ont la même clé
 function regrouper(n, cle) {
   const groupes = {};
   for (let i = 1; i <= n; i++) {
@@ -20,6 +22,7 @@ function regrouper(n, cle) {
   return Object.values(groupes);
 }
 
+// reine → ¬(les cases suivantes du groupe)
 function auPlusUne(groupe) {
   const implications = groupe.slice(0, -1).map((reine, k) =>
     implique(reine, non(ou(groupe.slice(k + 1)))));
@@ -29,6 +32,7 @@ function auPlusUne(groupe) {
 function construireContraintes(n) {
   const lignes = regrouper(n, (i, j) => i);
   const colonnes = regrouper(n, (i, j) => j);
+  // i - j est constant sur une diagonale descendante, i + j sur une montante
   const diagonalesDescendantes = regrouper(n, (i, j) => i - j);
   const diagonalesMontantes = regrouper(n, (i, j) => i + j);
 
@@ -45,11 +49,13 @@ function decoder(n, modele) {
   return modele.filter(litteral => litteral > 0).map(numero => position(n, numero));
 }
 
+// vérification sans passer par la logique
 function estValide(n, reines) {
   const cles = [r => r.i, r => r.j, r => r.i - r.j, r => r.i + r.j];
   return reines.length === n && cles.every(cle => new Set(reines.map(cle)).size === n);
 }
 
+// comme resoudreSAT mais on additionne les deux branches
 function compterSolutions(clauses) {
   if (clauses.length === 0) return 1;
   if (clauses.some(clause => clause.length === 0)) return 0;
